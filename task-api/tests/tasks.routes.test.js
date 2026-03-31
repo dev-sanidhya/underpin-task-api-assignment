@@ -7,6 +7,19 @@ describe('tasks routes', () => {
     taskService._reset();
   });
 
+  describe('GET /', () => {
+    test('returns API metadata', async () => {
+      const response = await request(app).get('/');
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual({
+        name: 'Task API',
+        status: 'ok',
+        endpoints: ['/tasks', '/tasks/stats', '/tasks/:id/complete', '/tasks/:id/assign'],
+      });
+    });
+  });
+
   describe('GET /tasks', () => {
     test('returns all tasks', async () => {
       const first = taskService.create({ title: 'First task' });
